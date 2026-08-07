@@ -1,0 +1,244 @@
+.ai-page {
+  padding: 100px 10%;
+  background: #f5f8fd;
+  min-height: 100vh;
+}
+
+.ai-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.ai-header h1 {
+  font-size: 48px;
+  color: #16213e;
+  margin-bottom: 15px;
+}
+
+.ai-header p {
+  color: #555;
+  font-size: 18px;
+}
+
+.ai-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 850px;
+  margin: 0 auto 60px;
+}
+
+.ai-input-box textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #d7d7d7;
+  resize: vertical;
+  font-size: 16px;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.ai-input-box textarea:focus {
+  outline: none;
+  border-color: #1f7aec;
+  box-shadow: 0 0 10px rgba(31,122,236,0.2);
+}
+
+.ai-input-box button {
+  align-self: center;
+  padding: 15px 35px;
+  background: #1f7aec;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: .3s;
+}
+
+.ai-input-box button:hover {
+  transform: translateY(-2px);
+  background: #1565c0;
+}
+
+.ai-result {
+  max-width: 950px;
+  margin: auto;
+}
+
+.ai-result h2 {
+  text-align: center;
+  color: #16213e;
+  margin-bottom: 30px;
+}
+
+.result-card {
+  background: white;
+  border-radius: 18px;
+  padding: 35px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  margin-bottom: 35px;
+}
+
+.result-card h3 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  color: #16213e;
+}
+
+.result-card p,
+.result-card li {
+  color: #555;
+  line-height: 1.8;
+}
+
+.result-card ul {
+  padding-left: 20px;
+}
+
+.result-card hr {
+  margin: 30px 0;
+  border: none;
+  border-top: 1px solid #e6e6e6;
+}
+
+/* Severity Badge */
+
+.severity-badge {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 50px;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.low {
+  background: #2ecc71;
+}
+
+.medium {
+  background: #f39c12;
+}
+
+.high {
+  background: #e67e22;
+}
+
+.emergency {
+  background: #e53935;
+}
+
+/* Human Approval */
+
+.human-approval {
+  background: #fff8e6;
+  border-left: 6px solid #ff9800;
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+.human-approval h2 {
+  color: #d97706;
+  margin-bottom: 15px;
+}
+
+.human-approval p {
+  color: #555;
+  line-height: 1.8;
+}
+
+.approval-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.approval-buttons button {
+  flex: 1;
+  min-width: 180px;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: white;
+  font-size: 15px;
+  transition: .3s;
+}
+
+.approve-btn {
+  background: #2ecc71;
+}
+
+.doctor-btn {
+  background: #1f7aec;
+}
+
+.hospital-btn {
+  background: #e53935;
+}
+
+.approval-buttons button:hover {
+  transform: translateY(-3px);
+}
+
+/* Emergency Recommendation */
+
+.hospital-warning {
+  margin-top: 35px;
+  background: #fff1f0;
+  border: 2px solid #ff4d4f;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+}
+
+.hospital-warning h2 {
+  color: #d32f2f;
+  margin-bottom: 10px;
+}
+
+.hospital-warning p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.hospital-warning button {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hospital-warning button:hover {
+  background: #b71c1c;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+.ai-page{
+padding:90px 20px;
+}
+
+.approval-buttons{
+flex-direction:column;
+}
+
+.ai-header h1{
+font-size:34px;
+}
+
+.result-card{
+padding:25px;
+}
+
+}

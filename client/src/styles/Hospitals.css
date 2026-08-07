@@ -1,0 +1,149 @@
+.hospital-page {
+  padding: 60px 8%;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.hospital-page h1 {
+  text-align: center;
+  font-size: 3rem;
+  color: #1b2559;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* ===========================
+   FILTER BUTTONS
+=========================== */
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 45px;
+}
+
+.filter-container button {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid #1976d2;
+  background: white;
+  color: #1976d2;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-container button:hover {
+  background: #1976d2;
+  color: white;
+}
+
+.filter-container button.active {
+  background: #1976d2;
+  color: white;
+}
+
+/* ===========================
+   HOSPITAL GRID
+=========================== */
+
+.hospital-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 30px;
+}
+
+.hospital-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.hospital-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.12);
+}
+
+.hospital-card h2 {
+  font-size: 1.6rem;
+  color: #1b2559;
+  margin-bottom: 15px;
+}
+
+.hospital-card p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.rating {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f4b400;
+  margin-top: 10px;
+}
+
+.hospital-card a {
+  text-decoration: none;
+}
+
+.hospital-card button {
+  margin-top: 18px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #1976d2;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.hospital-card button:hover {
+  background: #125cb3;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+  .hospital-page {
+    padding: 40px 20px;
+  }
+
+  .hospital-page h1 {
+    font-size: 2.2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .hospital-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-container {
+    gap: 12px;
+  }
+
+  .filter-container button {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
