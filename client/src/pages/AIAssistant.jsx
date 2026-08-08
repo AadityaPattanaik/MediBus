@@ -53,14 +53,14 @@ function AIAssistant() {
         recommendedCare: [
           "Call emergency medical services immediately.",
           "Do not delay treatment.",
-          "Reach the nearest emergency hospital."
+          "Reach the nearest emergency hospital.",
         ],
         medicines: [],
         doctorVisit: "Immediately",
         hospitalNeeded: true,
         speciality: "Emergency Medicine",
         disclaimer:
-          "This is not a medical diagnosis. Seek immediate professional medical attention."
+          "This is not a medical diagnosis. Seek immediate professional medical attention.",
       });
 
       return;
@@ -68,6 +68,7 @@ function AIAssistant() {
 
     try {
       setLoading(true);
+      setAnalysis(null);
 
       const res = await axios.post(
         "http://localhost:5000/api/ai/analyze",
@@ -77,17 +78,11 @@ function AIAssistant() {
       );
 
       setAnalysis(res.data);
-
     } catch (err) {
-
       console.error(err);
-
       alert("Unable to analyze symptoms.");
-
     } finally {
-
       setLoading(false);
-
     }
   };
 
@@ -96,29 +91,24 @@ function AIAssistant() {
       <Navbar />
 
       <section className="ai-page">
-
         <div className="ai-header">
-
           <h1>🤖 AI Medical Assistant</h1>
 
           <p>
             Describe your symptoms and receive AI-powered healthcare guidance.
           </p>
-
         </div>
 
         <div className="ai-input-box">
-
           <textarea
             value={symptoms}
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Example: Fever, headache, sore throat for 2 days..."
           />
 
-          <button onClick={analyzeSymptoms}>
-            Analyze Symptoms
+          <button onClick={analyzeSymptoms} disabled={loading}>
+            {loading ? "Analyzing..." : "Analyze Symptoms"}
           </button>
-
         </div>
 
         {loading && (
@@ -133,93 +123,124 @@ function AIAssistant() {
         )}
 
         {!loading && analysis && (
-
           <div className="ai-result">
-
             <h2>AI Analysis Report</h2>
 
             <div className="result-card">
-
+              {/* Severity */}
               <span className={`severity-badge ${analysis.severity}`}>
-                {analysis.severity.toUpperCase()}
+                {analysis.severity?.toUpperCase()}
               </span>
 
+              {/* Possible Condition */}
               <h3>Possible Condition</h3>
-              <p>{analysis.condition}</p>
 
-              {analysis.medicines &&
-                analysis.medicines.length > 0 && (
-                  <>
-                    <h3>💊 Suggested OTC Medicines</h3>
+              <p>
+                {analysis.condition || "Unable to determine a possible condition."}
+              </p>
 
-                    <ul>
-                      {analysis.medicines.map((medicine, index) => (
-                        <li key={index}>{medicine}</li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-
+              {/* Recommended Care */}
               <h3>Recommended Care</h3>
 
-              <ul>
-                {analysis.recommendedCare?.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
+              {Array.isArray(analysis.recommendedCare) &&
+                analysis.recommendedCare.length > 0 ? (
+                <ul>
+                  {[
+                    ...new Set(
+                      analysis.recommendedCare
+                        .filter((item) => item && item.trim())
+                        .map((item) => item.trim())
+                    ),
+                  ].map((item, index) => (
+                    <li key={index}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>No specific care instructions were provided.</p>
+              )}
 
-              <ul>
-                {analysis.recommendedCare?.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
+              {/* Suggested OTC Medicines */}
 
-              <h3>💊 Suggested Medicines</h3>
+              <h3>💊 Suggested OTC Medicines</h3>
 
-              {analysis.medicines &&
+              {Array.isArray(analysis.medicines) &&
                 analysis.medicines.length > 0 ? (
 
                 <ul>
-                  {analysis.medicines.map((medicine, index) => (
-                    <li key={index}>
-                      {medicine}
-                    </li>
+                  {[...new Set(
+                    analysis.medicines
+                      .filter((medicine) => medicine && medicine.trim())
+                      .map((medicine) => medicine.trim())
+                  )].map((medicine, index) => (
+                    <li key={index}>{medicine}</li>
                   ))}
                 </ul>
 
               ) : (
 
                 <p>
-                  No over-the-counter medicine is recommended.
-                  Please consult a doctor.
+                  No specific OTC medicine is recommended for these symptoms.
                 </p>
 
               )}
 
+
+              {/* Topical Treatment */}
+
+              <h3>🧴 Topical / Local Treatment</h3>
+
+              {Array.isArray(analysis.topicalTreatments) &&
+                analysis.topicalTreatments.length > 0 ? (
+
+                <ul>
+                  {[...new Set(
+                    analysis.topicalTreatments
+                      .filter((treatment) => treatment && treatment.trim())
+                      .map((treatment) => treatment.trim())
+                  )].map((treatment, index) => (
+                    <li key={index}>{treatment}</li>
+                  ))}
+                </ul>
+
+              ) : (
+
+                <p>
+                  No specific topical treatment is recommended for these symptoms.
+                </p>
+
+              )}
+              {/* Doctor Visit */}
               <h3>Doctor Visit</h3>
 
-              <p>{analysis.doctorVisit}</p>
+              <p>
+                {analysis.doctorVisit || "Please consult a healthcare professional."}
+              </p>
 
+              {/* Specialist */}
               <h3>Recommended Specialist</h3>
 
-              <p>{analysis.speciality}</p>
+              <p>
+                {analysis.speciality || "General Practitioner"}
+              </p>
 
+              {/* Disclaimer */}
               <hr />
 
-              <strong>{analysis.disclaimer}</strong>
-
+              <strong>
+                {analysis.disclaimer ||
+                  "This is not a medical diagnosis. Please consult a licensed healthcare professional."}
+              </strong>
             </div>
+
+            {/* Hospital Warning */}
             {(analysis.severity === "high" ||
-              analysis.severity === "emergency") && (
-
+              analysis.severity === "emergency" ||
+              analysis.hospitalNeeded === true) && (
                 <div className="hospital-warning">
-
-                  <h2>
-                    🚨 Hospital Visit Recommended
-                  </h2>
+                  <h2>🚨 Hospital Visit Recommended</h2>
 
                   <p>
-                    Based on your symptoms, the AI recommends immediate medical evaluation.
+                    Based on the assessment, medical evaluation is recommended.
                   </p>
 
                   <button
@@ -233,31 +254,21 @@ function AIAssistant() {
                   >
                     🏥 Find Nearby Hospitals
                   </button>
-
                 </div>
-
               )}
 
+            {/* Human Approval */}
             <div className="human-approval">
-
-              <h2>
-                ⚠ Human Approval Required
-              </h2>
+              <h2>⚠ Human Approval Required</h2>
 
               <p>
-
-                The AI has completed its assessment.
-
-                Please review the recommendation carefully before taking any medical action.
-
+                The AI has completed its assessment. Please review the
+                recommendation carefully before taking any medical action.
                 This ensures that a human makes the final healthcare decision.
-
               </p>
 
               {!approved ? (
-
                 <div className="approval-buttons">
-
                   <button
                     className="approve-btn"
                     onClick={() => setApproved(true)}
@@ -290,11 +301,8 @@ function AIAssistant() {
                   >
                     🏥 Nearby Hospitals
                   </button>
-
                 </div>
-
               ) : (
-
                 <div
                   style={{
                     marginTop: "20px",
@@ -304,7 +312,6 @@ function AIAssistant() {
                     borderRadius: "10px",
                   }}
                 >
-
                   <h3
                     style={{
                       color: "#16a34a",
@@ -314,27 +321,17 @@ function AIAssistant() {
                   </h3>
 
                   <p>
-
-                    You have reviewed the AI recommendation.
-
-                    You can now continue with your preferred healthcare option.
-
+                    You have reviewed the AI recommendation. You can now
+                    continue with your preferred healthcare option.
                   </p>
-
                 </div>
-
               )}
-
             </div>
-
           </div>
-
         )}
-
       </section>
 
       <Footer />
-
     </>
   );
 }
